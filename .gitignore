@@ -1,0 +1,26 @@
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Python / uv / pytest / ruff
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Banco SQLite e backups locais
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.gz
+*.sqlite3
+
+# IDEs e SO
+.idea/
+.vscode/
+.DS_Store
