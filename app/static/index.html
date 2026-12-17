@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>JUTHY</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/avatar-star.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <img class="ambient-glow" src="assets/bg-glow.svg" alt="" aria-hidden="true" />
+
+    <!-- VIEW: HOME -->
+    <main id="view-home" class="view is-active" data-view="home" aria-label="Home">
+      <header class="top-bar">
+        <h1 class="brand-wordmark">JUTHY</h1>
+        <img class="mascot-avatar" src="assets/avatar-star.png" alt="JUTHY" width="52" height="52" />
+      </header>
+
+      <section class="surface-card calendar-card" aria-labelledby="heading-freq">
+        <h2 id="heading-freq" class="card-title-upper">Frequência Mensal</h2>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Dias do mês"></div>
+      </section>
+
+      <section class="surface-card rings-card" aria-label="Resumo diário de calorias e hidratação">
+        <div class="ring-widget">
+          <div class="ring-visual">
+            <img class="ring-layer" src="assets/ring-track.svg" alt="" aria-hidden="true" />
+            <img class="ring-layer" src="assets/ring-kcal.svg" alt="" aria-hidden="true" />
+            <div class="ring-label">
+              <span class="ring-value tabular">2200</span>
+              <span class="ring-unit">kcal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-bar-widget">
+          <span class="meta-bar-label">META</span>
+          <div class="meta-bar-track" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Meta diária">
+            <div class="meta-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="ring-widget">
+          <div class="ring-visual">
+            <img class="ring-layer" src="assets/ring-track.svg" alt="" aria-hidden="true" />
+            <img class="ring-layer ring-water-arc" src="assets/ring-water.svg" alt="" aria-hidden="true" />
+            <div class="ring-label">
+              <span class="ring-value tabular">5000</span>
+              <span class="ring-unit">ml</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW: TREINO -->
+    <main id="view-treino" class="view" data-view="treino" aria-label="Treinos" hidden>
+      <header class="top-bar">
+        <h1 class="brand-wordmark">JUTHY</h1>
+        <img class="mascot-avatar" src="assets/avatar-star.png" alt="JUTHY" width="52" height="52" />
+      </header>
+
+      <section class="workout-list" aria-label="Lista de treinos">
+        <article class="surface-card workout-card">
+          <div class="workout-info">
+            <h2 class="workout-title">TREINO A</h2>
+            <p class="workout-subtitle">COSTAS E BÍCEPS</p>
+          </div>
+          <button type="button" class="mini-fab" aria-label="Registrar Treino A">
+            <img src="assets/icon-plus.svg" alt="" width="20" height="20" />
+          </button>
+        </article>
+
+        <article class="surface-card workout-card">
+          <div class="workout-info">
+            <h2 class="workout-title">TREINO B</h2>
+            <p class="workout-subtitle">PEITO E TRÍCEPS</p>
+          </div>
+          <button type="button" class="mini-fab" aria-label="Registrar Treino B">
+            <img src="assets/icon-plus.svg" alt="" width="20" height="20" />
+          </button>
+        </article>
+
+        <article class="surface-card workout-card">
+          <div class="workout-info">
+            <h2 class="workout-title">TREINO C</h2>
+            <p class="workout-subtitle">PERNAS</p>
+          </div>
+          <button type="button" class="mini-fab" aria-label="Registrar Treino C">
+            <img src="assets/icon-plus.svg" alt="" width="20" height="20" />
+          </button>
+        </article>
+
+        <article class="surface-card workout-card">
+          <div class="workout-info">
+            <h2 class="workout-title">TREINO D</h2>
+            <p class="workout-subtitle">OMBRO E TRAPÉZIO</p>
+          </div>
+          <button type="button" class="mini-fab" aria-label="Registrar Treino D">
+            <img src="assets/icon-plus.svg" alt="" width="20" height="20" />
+          </button>
+        </article>
+      </section>
+    </main>
+
+    <!-- VIEW: DIETA -->
+    <main id="view-dieta" class="view" data-view="dieta" aria-label="Dieta" hidden>
+      <header class="top-bar">
+        <h1 class="brand-wordmark">JUTHY</h1>
+        <img class="mascot-avatar" src="assets/avatar-star.png" alt="JUTHY" width="52" height="52" />
+      </header>
+
+      <section class="surface-card diet-balance-card" aria-label="Balanço calórico do dia">
+        <div class="ring-visual">
+          <img class="ring-layer" src="assets/ring-track.svg" alt="" aria-hidden="true" />
+          <img class="ring-layer" src="assets/ring-kcal.svg" alt="" aria-hidden="true" />
+          <div class="ring-label">
+            <span class="ring-value tabular">1.450</span>
+            <span class="ring-unit">kcal rest.</span>
+          </div>
+        </div>
+
+        <div class="diet-stats">
+          <h2 class="diet-stats-title">Balanço do Dia</h2>
+          <div class="diet-stat-row">
+            <span class="diet-stat-label">Meta Diária</span>
+            <span class="diet-stat-value tabular">2.600 kcal</span>
+          </div>
+          <div class="diet-stat-row">
+            <span class="diet-stat-label">Consumido</span>
+            <span class="diet-stat-value is-accent tabular">1.150 kcal</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="heading-macros">
+        <h2 id="heading-macros" class="section-heading">Macro Nutrientes</h2>
+        <div class="three-col-grid">
+          <article class="surface-card-sm macro-card">
+            <div class="macro-ring-box">
+              <img class="macro-ring-pro" src="assets/ring-macro-pro.svg" alt="" aria-hidden="true" />
+            </div>
+            <div class="macro-info">
+              <span class="macro-name">Proteína</span>
+              <span class="macro-amount tabular">115g (40%)</span>
+            </div>
+          </article>
+
+          <article class="surface-card-sm macro-card">
+            <div class="macro-ring-box">
+              <img class="macro-ring-carb" src="assets/ring-macro-carb.svg" alt="" aria-hidden="true" />
+            </div>
+            <div class="macro-info">
+              <span class="macro-name">Carbos</span>
+              <span class="macro-amount tabular">140g (45%)</span>
+            </div>
+          </article>
+
+          <article class="surface-card-sm macro-card">
+            <div class="macro-ring-box">
+              <img class="macro-ring-fat" src="assets/ring-macro-fat.svg" alt="" aria-hidden="true" />
+            </div>
+            <div class="macro-info">
+              <span class="macro-name">Gordura</span>
+              <span class="macro-amount tabular">45g (15%)</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW: PERFIL -->
+    <main id="view-perfil" class="view" data-view="perfil" aria-label="Perfil" hidden>
+      <header class="top-bar">
+        <img class="mascot-avatar" src="assets/avatar-star.png" alt="JUTHY" width="52" height="52" />
+        <button type="button" class="settings-btn" aria-label="Configurações">
+          <img src="assets/icon-settings.svg" alt="" width="20" height="20" />
+        </button>
+      </header>
+
+      <section class="surface-card profile-card" aria-label="Dados do usuário">
+        <img class="profile-avatar" src="assets/avatar-user.png" alt="Foto de Julio Lacerda" width="64" height="64" />
+        <div class="profile-meta">
+          <h1 class="profile-name">JULIO LACERDA</h1>
+          <p class="profile-since">Membro desde Jan 2026</p>
+          <span class="goal-pill tabular">Meta: 80 kg</span>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="heading-conquistas">
+        <h2 id="heading-conquistas" class="section-heading">Conquistas</h2>
+        <div class="three-col-grid">
+          <article class="surface-card-sm achievement-card">
+            <div class="badge-circle is-earned">
+              <img src="assets/icon-award.svg" alt="" width="20" height="20" />
+            </div>
+            <span class="achievement-label">10 Dias</span>
+          </article>
+
+          <article class="surface-card-sm achievement-card">
+            <div class="badge-circle">
+              <img src="assets/icon-trophy.svg" alt="" width="20" height="20" />
+            </div>
+            <span class="achievement-label">Recorde</span>
+          </article>
+
+          <article class="surface-card-sm achievement-card">
+            <div class="badge-circle">
+              <img src="assets/icon-star.svg" alt="" width="20" height="20" />
+            </div>
+            <span class="achievement-label">50 Treinos</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="heading-stats">
+        <h2 id="heading-stats" class="section-heading">Estatísticas Gerais</h2>
+        <div class="surface-card lifetime-card">
+          <div class="lifetime-row">
+            <span class="lifetime-label">Total de Treinos</span>
+            <span class="lifetime-value is-mint tabular">148 sessões</span>
+          </div>
+          <div class="lifetime-row">
+            <span class="lifetime-label">Tempo Acumulado</span>
+            <span class="lifetime-value tabular">162 horas</span>
+          </div>
+          <div class="lifetime-row">
+            <span class="lifetime-label">Ganho de Massa Est.</span>
+            <span class="lifetime-value is-gold tabular">+ 2.8 kg</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FLOATING ACTION BUTTON -->
+    <button type="button" class="main-fab" aria-label="Adicionar registro">
+      <img src="assets/icon-plus.svg" alt="" width="20" height="20" />
+    </button>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button type="button" class="nav-tab is-active" data-target="home" aria-current="page">
+        <img class="nav-icon" data-icon-default="assets/icon-home.svg" data-icon-active="assets/icon-home-active.svg" src="assets/icon-home-active.svg" alt="" width="22" height="22" />
+        <span class="nav-label">Home</span>
+      </button>
+      <button type="button" class="nav-tab" data-target="treino">
+        <img class="nav-icon" data-icon-default="assets/icon-dumbbell.svg" data-icon-active="assets/icon-dumbbell-active.svg" src="assets/icon-dumbbell.svg" alt="" width="22" height="22" />
+        <span class="nav-label">Treinos</span>
+      </button>
+      <button type="button" class="nav-tab" data-target="dieta">
+        <img class="nav-icon" data-icon-default="assets/icon-apple.svg" data-icon-active="assets/icon-apple-active.svg" src="assets/icon-apple.svg" alt="" width="22" height="22" />
+        <span class="nav-label">Dieta</span>
+      </button>
+      <button type="button" class="nav-tab" data-target="perfil">
+        <img class="nav-icon" data-icon-default="assets/icon-user.svg" data-icon-active="assets/icon-user-active.svg" src="assets/icon-user.svg" alt="" width="22" height="22" />
+        <span class="nav-label">Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

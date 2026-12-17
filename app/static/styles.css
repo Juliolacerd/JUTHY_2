@@ -1,0 +1,649 @@
+:root {
+  --bg-app: #000000;
+  --bg-surface: #0e121e;
+  --bg-surface-muted: #161b22;
+  --bg-surface-elevated: #2d3446;
+  --bg-badge-earned: #4b5b57;
+  --bg-badge-locked: #3d465c;
+
+  --border-subtle: #333c4e;
+  --border-nav: #727f9a;
+
+  --accent-primary: #792fe8;
+  --accent-active: #b481ff;
+  --accent-soft: #8b4fa9;
+  --accent-mint: #a1c3bc;
+  --accent-gold: #ffd580;
+
+  --text-primary: #ffffff;
+  --text-muted: #a699b5;
+  --text-muted-alt: #99a2b5;
+
+  --radius-card: 20px;
+  --radius-card-sm: 16px;
+  --radius-day: 8px;
+  --radius-pill: 100px;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* App Shell */
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  background-color: var(--bg-app);
+  overflow-x: hidden;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  padding-bottom: calc(148px + env(safe-area-inset-bottom));
+}
+
+.ambient-glow {
+  position: fixed;
+  top: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 460px;
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.92;
+}
+
+/* Views */
+.view {
+  position: relative;
+  z-index: 1;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+.view.is-active {
+  animation: viewFadeIn 180ms var(--ease-out);
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding-top: 8px;
+}
+
+.brand-wordmark {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--accent-primary);
+}
+
+.mascot-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 24px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.settings-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background-color: var(--bg-surface-elevated);
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+
+.settings-btn:active {
+  transform: scale(0.94);
+}
+
+/* Surfaces */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+
+.surface-card-sm {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card-sm);
+  padding: 12px;
+}
+
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-heading {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.three-col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* HOME: Calendar */
+.calendar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-title-upper {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-day {
+  aspect-ratio: 1 / 1;
+  min-height: 36px;
+  background-color: var(--bg-surface-muted);
+  border-radius: var(--radius-day);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* HOME: Rings + Meta */
+.rings-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ring-widget {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-visual {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ring-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ring-water-arc {
+  inset: 0 26% 85% 50%;
+  width: auto;
+  height: auto;
+}
+
+.ring-label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+}
+
+.ring-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ring-unit {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.meta-bar-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-bar-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.meta-bar-track {
+  width: 10px;
+  height: 83px;
+  border-radius: 5px;
+  background-color: #f3f4f6;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.meta-bar-fill {
+  width: 100%;
+  height: 90%;
+  border-radius: 5px;
+  background-image: linear-gradient(180deg, rgb(99, 102, 241) 25%, rgb(79, 70, 229) 75%);
+}
+
+/* TREINO */
+.workout-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.workout-card {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.workout-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.workout-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.workout-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.mini-fab {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: 0;
+  background-color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+
+.mini-fab:active {
+  transform: scale(0.92);
+}
+
+/* DIETA */
+.diet-balance-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.diet-stats {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.diet-stats-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.diet-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.diet-stat-label {
+  color: var(--text-muted);
+}
+
+.diet-stat-value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.diet-stat-value.is-accent {
+  color: var(--accent-soft);
+}
+
+.macro-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.macro-ring-box {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.macro-ring-pro {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 25%;
+}
+
+.macro-ring-carb {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.macro-ring-fat {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 6.7%;
+  left: 50%;
+}
+
+.macro-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.macro-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.macro-amount {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--accent-primary);
+}
+
+/* PERFIL */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.profile-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.profile-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.profile-since {
+  font-size: 13px;
+  color: var(--text-muted-alt);
+}
+
+.goal-pill {
+  margin-top: 2px;
+  background-color: var(--bg-badge-earned);
+  color: var(--accent-mint);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 10px;
+  text-align: center;
+}
+
+.badge-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: var(--bg-badge-locked);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-circle.is-earned {
+  background-color: var(--bg-badge-earned);
+}
+
+.achievement-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.lifetime-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lifetime-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.lifetime-label {
+  color: var(--text-muted-alt);
+}
+
+.lifetime-value {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.lifetime-value.is-mint {
+  color: var(--accent-mint);
+}
+
+.lifetime-value.is-gold {
+  color: var(--accent-gold);
+}
+
+/* Main FAB */
+.main-fab {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 20;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  border: 0;
+  background-color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(121, 47, 232, 0.35);
+  transition: transform 160ms var(--ease-out);
+}
+
+.main-fab:active {
+  transform: translateX(-50%) scale(0.93);
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  z-index: 30;
+  background-color: var(--bg-app);
+  border-top: 1px solid var(--border-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px calc(8px + env(safe-area-inset-bottom));
+  min-height: 68px;
+}
+
+.nav-tab {
+  min-width: 64px;
+  min-height: 48px;
+  background: transparent;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--accent-primary);
+  transition: color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.nav-tab:active {
+  transform: scale(0.94);
+}
+
+.nav-tab.is-active {
+  color: var(--accent-active);
+}
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view.is-active,
+  .nav-tab,
+  .main-fab,
+  .mini-fab,
+  .settings-btn {
+    animation: none;
+    transition: none;
+  }
+}

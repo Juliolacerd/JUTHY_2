@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24.0877" height="14.9477" viewBox="0 0 24.0877 14.9477" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_0_6" fill="white">
+<path d="M0 0C8.42196 1.00431e-07 16.7075 2.12736 24.0877 6.18467L19.2702 14.9477C13.366 11.7019 6.73757 10 0 10V0Z"/>
+</mask>
+<path id="Ring-Progress" d="M5.96244e-07 0C8.42196 1.00431e-07 16.7075 2.12736 24.0877 6.18467L19.2702 14.9477C13.366 11.7019 6.73757 10 4.76995e-07 10L5.96244e-07 0Z" stroke-width="20" stroke="#00C0E8" mask="url(#stroke0_0_6)"/>
+</svg>
