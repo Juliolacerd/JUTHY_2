@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <div class="app-shell">
@@ -36,10 +36,12 @@
       <section class="surface-card rings-card" aria-label="Resumo diário de calorias e hidratação">
         <div class="ring-widget">
           <div class="ring-visual">
-            <img class="ring-layer" src="assets/ring-track.svg" alt="" aria-hidden="true" />
-            <img class="ring-layer" src="assets/ring-kcal.svg" alt="" aria-hidden="true" />
+            <svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ring-track-circle" cx="50" cy="50" r="42" />
+              <circle id="home-kcal-ring" class="ring-progress-circle is-purple" cx="50" cy="50" r="42" />
+            </svg>
             <div class="ring-label">
-              <span class="ring-value tabular">2200</span>
+              <span id="home-kcal-value" class="ring-value tabular">1150</span>
               <span class="ring-unit">kcal</span>
             </div>
           </div>
@@ -47,17 +49,19 @@
 
         <div class="meta-bar-widget">
           <span class="meta-bar-label">META</span>
-          <div class="meta-bar-track" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Meta diária">
-            <div class="meta-bar-fill"></div>
+          <div class="meta-bar-track" role="progressbar" aria-valuenow="44" aria-valuemin="0" aria-valuemax="100" aria-label="Meta diária">
+            <div id="home-meta-fill" class="meta-bar-fill"></div>
           </div>
         </div>
 
         <div class="ring-widget">
           <div class="ring-visual">
-            <img class="ring-layer" src="assets/ring-track.svg" alt="" aria-hidden="true" />
-            <img class="ring-layer ring-water-arc" src="assets/ring-water.svg" alt="" aria-hidden="true" />
+            <svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ring-track-circle" cx="50" cy="50" r="42" />
+              <circle id="home-water-ring" class="ring-progress-circle is-cyan" cx="50" cy="50" r="42" />
+            </svg>
             <div class="ring-label">
-              <span class="ring-value tabular">5000</span>
+              <span id="home-water-value" class="ring-value tabular">1500</span>
               <span class="ring-unit">ml</span>
             </div>
           </div>
@@ -105,10 +109,9 @@
 
         <article class="surface-card workout-card">
           <div class="workout-info">
-            <h2 class="workout-title">TREINO D</h2>
-            <p class="workout-subtitle">OMBRO E TRAPÉZIO</p>
+            <h2 class="workout-title">ADICIONAR NOVO TREINO</h2>
           </div>
-          <button type="button" class="mini-fab" aria-label="Registrar Treino D">
+          <button type="button" class="mini-fab" aria-label="Adicionar novo treino">
             <img src="assets/icon-plus.svg" alt="" width="20" height="20" />
           </button>
         </article>
@@ -124,10 +127,12 @@
 
       <section class="surface-card diet-balance-card" aria-label="Balanço calórico do dia">
         <div class="ring-visual">
-          <img class="ring-layer" src="assets/ring-track.svg" alt="" aria-hidden="true" />
-          <img class="ring-layer" src="assets/ring-kcal.svg" alt="" aria-hidden="true" />
+          <svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring-track-circle" cx="50" cy="50" r="42" />
+            <circle id="diet-kcal-ring" class="ring-progress-circle is-purple" cx="50" cy="50" r="42" />
+          </svg>
           <div class="ring-label">
-            <span class="ring-value tabular">1.450</span>
+            <span id="diet-remaining-value" class="ring-value tabular">1.450</span>
             <span class="ring-unit">kcal rest.</span>
           </div>
         </div>
@@ -136,11 +141,11 @@
           <h2 class="diet-stats-title">Balanço do Dia</h2>
           <div class="diet-stat-row">
             <span class="diet-stat-label">Meta Diária</span>
-            <span class="diet-stat-value tabular">2.600 kcal</span>
+            <span id="diet-target-value" class="diet-stat-value tabular">2.600 kcal</span>
           </div>
           <div class="diet-stat-row">
             <span class="diet-stat-label">Consumido</span>
-            <span class="diet-stat-value is-accent tabular">1.150 kcal</span>
+            <span id="diet-consumed-value" class="diet-stat-value is-accent tabular">1.150 kcal</span>
           </div>
         </div>
       </section>
@@ -150,31 +155,40 @@
         <div class="three-col-grid">
           <article class="surface-card-sm macro-card">
             <div class="macro-ring-box">
-              <img class="macro-ring-pro" src="assets/ring-macro-pro.svg" alt="" aria-hidden="true" />
+              <svg class="ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+                <circle class="macro-track-circle" cx="22" cy="22" r="18" />
+                <circle id="macro-pro-ring" class="macro-progress-circle is-red" cx="22" cy="22" r="18" />
+              </svg>
             </div>
             <div class="macro-info">
               <span class="macro-name">Proteína</span>
-              <span class="macro-amount tabular">115g (40%)</span>
+              <span id="macro-pro-text" class="macro-amount tabular">115g (40%)</span>
             </div>
           </article>
 
           <article class="surface-card-sm macro-card">
             <div class="macro-ring-box">
-              <img class="macro-ring-carb" src="assets/ring-macro-carb.svg" alt="" aria-hidden="true" />
+              <svg class="ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+                <circle class="macro-track-circle" cx="22" cy="22" r="18" />
+                <circle id="macro-carb-ring" class="macro-progress-circle is-white" cx="22" cy="22" r="18" />
+              </svg>
             </div>
             <div class="macro-info">
               <span class="macro-name">Carbos</span>
-              <span class="macro-amount tabular">140g (45%)</span>
+              <span id="macro-carb-text" class="macro-amount tabular">140g (45%)</span>
             </div>
           </article>
 
           <article class="surface-card-sm macro-card">
             <div class="macro-ring-box">
-              <img class="macro-ring-fat" src="assets/ring-macro-fat.svg" alt="" aria-hidden="true" />
+              <svg class="ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+                <circle class="macro-track-circle" cx="22" cy="22" r="18" />
+                <circle id="macro-fat-ring" class="macro-progress-circle is-lime" cx="22" cy="22" r="18" />
+              </svg>
             </div>
             <div class="macro-info">
               <span class="macro-name">Gordura</span>
-              <span class="macro-amount tabular">45g (15%)</span>
+              <span id="macro-fat-text" class="macro-amount tabular">45g (15%)</span>
             </div>
           </article>
         </div>
@@ -245,9 +259,64 @@
     </main>
 
     <!-- FLOATING ACTION BUTTON -->
-    <button type="button" class="main-fab" aria-label="Adicionar registro">
+    <button id="open-quick-log" type="button" class="main-fab" aria-label="Adicionar registro" aria-haspopup="dialog" aria-controls="quick-log-modal">
       <img src="assets/icon-plus.svg" alt="" width="20" height="20" />
     </button>
+
+    <!-- QUICK LOG SHEET -->
+    <div id="quick-log-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 id="sheet-title" class="sheet-title">Registrar no dia</h2>
+          <button id="close-quick-log" type="button" class="sheet-close" aria-label="Fechar">✕</button>
+        </div>
+
+        <div class="segmented-tabs" role="tablist" aria-label="Tipo de registro">
+          <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-log-tab="treino">Treino</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-log-tab="dieta">Dieta</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-log-tab="agua">Água</button>
+        </div>
+
+        <div class="sheet-body">
+          <!-- TAB: TREINO -->
+          <form id="form-log-treino" class="sheet-form" data-log-panel="treino">
+            <label class="field-label" for="input-workout-type">Treino realizado hoje</label>
+            <select id="input-workout-type" class="field-input">
+              <option value="TREINO A">TREINO A · Costas e Bíceps</option>
+              <option value="TREINO B">TREINO B · Peito e Tríceps</option>
+              <option value="TREINO C">TREINO C · Pernas</option>
+            </select>
+            <button type="submit" class="primary-cta">Adicionar treino diário</button>
+          </form>
+
+          <!-- TAB: DIETA -->
+          <form id="form-log-dieta" class="sheet-form" data-log-panel="dieta" hidden>
+            <label class="field-label" for="input-meal-text">O que você comeu ou preparou?</label>
+            <textarea
+              id="input-meal-text"
+              class="field-input field-textarea"
+              rows="3"
+              placeholder="Ex.: 2 ovos mexidos, 1 pão francês e 1 xícara de café"
+              required
+            ></textarea>
+            <button type="submit" class="primary-cta">Registrar refeição</button>
+          </form>
+
+          <!-- TAB: ÁGUA -->
+          <div id="panel-log-agua" class="sheet-form" data-log-panel="agua" hidden>
+            <span class="field-label">Toque para adicionar ao consumo de hoje</span>
+            <div class="water-fixed-actions">
+              <button type="button" class="water-btn is-lg" data-water-add="1000">+ 1 L</button>
+              <div class="water-sub-row">
+                <button type="button" class="water-btn is-md" data-water-add="500">+ 500 ml</button>
+                <button type="button" class="water-btn is-sm" data-water-add="250">+ 250 ml</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav" aria-label="Navegação principal">
@@ -270,6 +339,6 @@
     </nav>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
