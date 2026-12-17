@@ -1,9 +1,9 @@
-const CACHE_NAME = "juthy-shell-v3";
+const CACHE_NAME = "juthy-shell-v8";
 const SHELL_ASSETS = [
   "./",
   "index.html",
-  "styles.css",
-  "app.js",
+  "styles.css?v=8",
+  "app.js?v=8",
   "manifest.webmanifest",
   "assets/avatar-star.png",
   "assets/avatar-user.png",
@@ -20,13 +20,7 @@ const SHELL_ASSETS = [
   "assets/icon-settings.svg",
   "assets/icon-award.svg",
   "assets/icon-trophy.svg",
-  "assets/icon-star.svg",
-  "assets/ring-track.svg",
-  "assets/ring-kcal.svg",
-  "assets/ring-water.svg",
-  "assets/ring-macro-pro.svg",
-  "assets/ring-macro-carb.svg",
-  "assets/ring-macro-fat.svg"
+  "assets/icon-star.svg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -51,6 +45,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
+
   if (url.pathname.startsWith("/api/")) {
     event.respondWith(
       fetch(event.request).catch(() => caches.match(event.request))
@@ -58,7 +53,22 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Network-first for shell code so edits appear immediately, cache-first for static assets
+  const isAsset = url.pathname.includes("/assets/");
+  if (isAsset) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => cached || fetch(event.request))
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((response) => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
