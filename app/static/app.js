@@ -42,7 +42,7 @@
       if (hasStar) {
         cell.setAttribute("aria-label", `Dia ${day}: treino registrado`);
         const img = document.createElement("img");
-        img.src = "assets/avatar-star.png";
+        img.src = "assets/calendar-star.png";
         img.alt = `Dia ${day} concluído`;
         img.className = "calendar-star-icon";
         cell.appendChild(img);

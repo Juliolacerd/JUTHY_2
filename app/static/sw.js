@@ -1,11 +1,12 @@
-const CACHE_NAME = "juthy-shell-v8";
+const CACHE_NAME = "juthy-shell-v10";
 const SHELL_ASSETS = [
   "./",
   "index.html",
-  "styles.css?v=8",
-  "app.js?v=8",
+  "styles.css?v=10",
+  "app.js?v=10",
   "manifest.webmanifest",
   "assets/avatar-star.png",
+  "assets/calendar-star.png",
   "assets/avatar-user.png",
   "assets/bg-glow.svg",
   "assets/icon-home.svg",
